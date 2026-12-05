@@ -87,9 +87,11 @@ bool randomizedSetInsert(RandomizedSet* obj, int val) {
     }
     unsigned int index = obj->size;
     obj->arr[index] = val;
-    if(hash_insert(obj, val, index))
+    if(hash_insert(obj, val, index)){
         obj->size += 1;
-    return true;
+        return true;
+    }
+    return false;
 }
 
 bool randomizedSetRemove(RandomizedSet* obj, int val) {
