@@ -1,4 +1,4 @@
-#define TABLE_SIZE 100003
+#define TABLE_SIZE 5120
 
 typedef struct HashNode{
     int key;
