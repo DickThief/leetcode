@@ -1,14 +1,11 @@
-# define HASH_SIZE 1024
-
 typedef struct node {
-    int index;
     int val;
     struct node *next;
 } node;
 
-void free_node(node* table){
-    for(int i = 0; i < HASH_SIZE; i++){
-        node *n = table[i].next;
+void free_node(node** table, int hash_size){
+    for(int i = 0; i < hash_size; i++){
+        node *n = table[i];
         while(n){
             node *tmp = n->next;
             free(n);
@@ -17,28 +14,25 @@ void free_node(node* table){
     }
 }
 
-int hash_func(int val){
-    int hash = val % HASH_SIZE;
-    return (hash < 0) ? hash + HASH_SIZE : hash;
+int hash_func(int val, int hash_size){
+    int hash = val % hash_size;
+    return (hash < 0) ? hash + hash_size : hash;
 }
 
-void add_node(node *table, int val, int index){
-    int hash_index = hash_func(val);
-    node *n = table[hash_index].next;
+void add_node(node **table, int val, int index, int hash_size){
+    int hash_index = hash_func(val, hash_size);
     node *new_node = malloc(sizeof(node));
     new_node->val = val;
-    new_node->index = index;
 
-    new_node->next = n;
-    table[hash_index].next = new_node;
+    new_node->next = table[hash_index];
+    table[hash_index] = new_node;
 }
 
-bool search_node(node *table, int val){
-    int hash_index = hash_func(val);
-    node* n = table[hash_index].next;
+bool search_node(node **table, int val, int hash_size){
+    int hash_index = hash_func(val, hash_size);
+    node* n = table[hash_index];
     while(n){
         if(n->val == val){
-            free_node(table);
             return true;
         }
         n = n->next;
@@ -47,15 +41,22 @@ bool search_node(node *table, int val){
 }
 
 bool containsDuplicate(int* nums, int numsSize) {
-    node table[HASH_SIZE] = {0};
+    int hash_size = numsSize;
+    node **table = calloc(hash_size, sizeof(node*));
+    if(!table){
+        return false;
+    }
     for(int i = 0; i < numsSize; i++){
-        if(search_node(table, nums[i])){
+        if(search_node(table, nums[i], hash_size)){
+            free_node(table, hash_size);
+            free(table);
             return true;
         }
         else{
-            add_node(table, nums[i], i);
+            add_node(table, nums[i], i, hash_size);
         }
     }
-    free_node(table);
+    free_node(table, hash_size);
+    free(table);
     return false;
 }
