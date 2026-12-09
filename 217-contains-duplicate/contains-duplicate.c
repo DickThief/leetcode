@@ -19,13 +19,18 @@ int hash_func(int val, int hash_size){
     return (hash < 0) ? hash + hash_size : hash;
 }
 
-void add_node(node **table, int val, int index, int hash_size){
+bool add_node(node **table, int val, int index, int hash_size){
     int hash_index = hash_func(val, hash_size);
     node *new_node = malloc(sizeof(node));
+    if(!new_node){
+        return false;
+    }
     new_node->val = val;
 
     new_node->next = table[hash_index];
     table[hash_index] = new_node;
+
+    return true;
 }
 
 bool search_node(node **table, int val, int hash_size){
@@ -53,7 +58,9 @@ bool containsDuplicate(int* nums, int numsSize) {
             return true;
         }
         else{
-            add_node(table, nums[i], i, hash_size);
+            if(!add_node(table, nums[i], i, hash_size)){
+                break;
+            }
         }
     }
     free_node(table, hash_size);
