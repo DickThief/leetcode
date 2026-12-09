@@ -1,4 +1,4 @@
-# define HASH_SIZE 100003
+# define HASH_SIZE 1024
 
 typedef struct node {
     int index;
