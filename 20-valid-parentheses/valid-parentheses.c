@@ -1,14 +1,7 @@
-char pop(char *arr, int p){
-    return arr[p];
-}
-void push(char *arr, int p, char a){
-    arr[p] = a;
-}
-
 bool isValid(char* s) {
     int j = 0;
-    for(int i = 0; s[i] != '\0'; i++){
-        switch(s[i]){
+    for (int i = 0; s[i] != '\0'; i++){
+        switch (s[i]) {
             case '{':
                 s[j++] = '}';
                 break;
@@ -19,11 +12,12 @@ bool isValid(char* s) {
                 s[j++] = ')';
                 break;
             default:
-                if(j == 0 || s[--j] != s[i]){
+                if (j <= 0 || s[--j] != s[i]) {
                     return false;
                 }
+                break;
         }
     }
-
-    return j == 0;
+    if(j <= 0) return true;
+    return false;
 }
