@@ -5,32 +5,35 @@
  *     struct ListNode *next;
  * };
  */
+static struct ListNode* reverseList (struct ListNode *head) {
+    struct ListNode *prev = NULL;
+    struct ListNode *next;
+    while (head) {
+        next = head->next;
+        head->next = prev;
+        prev = head;
+        head = next;
+    }
+
+    return prev;
+}
 void reorderList(struct ListNode* head) {
-    struct ListNode dummy = {
-        .val = 0,
-        .next = head
-    };
-    struct ListNode *fast = &dummy;
-    struct ListNode *slow = &dummy;
-    while (fast && fast->next) {
+    if (!head || !head->next) return;
+    struct ListNode *fast = head;
+    struct ListNode *slow =head;
+    struct ListNode *cur, *next;
+    while (fast->next && fast->next->next) {
         fast = fast->next->next;
         slow = slow->next;
     }
-    struct ListNode *prev = NULL;
-    struct ListNode *cur = slow->next;
-    struct ListNode *next;
+    cur = head;
+
+    struct ListNode *flip_cur = slow->next;
     slow->next = NULL;
-    while (cur) {
-        next = cur->next;
-        cur->next = prev;
-        prev = cur;
-        cur = next;
-    }
-    struct ListNode *flip_cur = prev; //fliped head
-    struct ListNode *flip_next;
-    cur = dummy.next;
+    flip_cur = reverseList(flip_cur);
+    
     while (flip_cur) {
-        flip_next = flip_cur->next;
+        struct ListNode *flip_next = flip_cur->next;
         next = cur->next;
         cur->next = flip_cur;
         flip_cur->next = next;
