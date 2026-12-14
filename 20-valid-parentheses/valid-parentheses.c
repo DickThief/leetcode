@@ -1,23 +1,22 @@
 bool isValid(char* s) {
-    int j = 0;
-    for (int i = 0; s[i] != '\0'; i++){
-        switch (s[i]) {
+    int i = 0, j = 0;
+    for(j = 0; s[j] != '\0'; j++) {
+        switch (s[j]) {
+            case '(':
+                s[i++] = ')';
+                break;
             case '{':
-                s[j++] = '}';
+                s[i++] = '}';
                 break;
             case '[':
-                s[j++] = ']';
-                break;
-            case '(':
-                s[j++] = ')';
+                s[i++] = ']';
                 break;
             default:
-                if (j <= 0 || s[--j] != s[i]) {
+                if(i <= 0 || s[--i] != s[j]) {
                     return false;
                 }
                 break;
         }
     }
-    if(j <= 0) return true;
-    return false;
+    return i == 0;
 }
