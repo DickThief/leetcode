@@ -11,9 +11,14 @@ bool myCircularQueueIsEmpty(MyCircularQueue* obj);
 
 MyCircularQueue* myCircularQueueCreate(int k) {
     MyCircularQueue *obj = malloc(sizeof(MyCircularQueue));
+    if (!obj) return NULL;
     obj->front = 0;
     obj->rear = -1;
     obj->queue = malloc(k * sizeof(int));
+    if (!obj->queue) {
+        free(obj);
+        return NULL;
+    }
     obj->size = 0;
     obj->capacity = k;
     
