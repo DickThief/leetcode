@@ -1,22 +1,16 @@
-/**
- * Definition for a binary tree node.
- * struct TreeNode {
- *     int val;
- *     struct TreeNode *left;
- *     struct TreeNode *right;
- * };
- */
-bool helperfunc(struct TreeNode *root, long long left_limit, long long right_limit) {
-    if(!root) return true;
-    int pivot = root->val;
-    if(pivot <= left_limit || pivot >= right_limit) return false;
-    bool left = helperfunc(root->left, left_limit, pivot);
-    if(!left) return false;
-    bool right = helperfunc(root->right, pivot, right_limit);
-    if(!right) return false;
+bool inorder(struct TreeNode *root, long long *prev) {
+    if (!root) return true;
 
-    return true;
+    if (!inorder(root->left, prev)) return false;
+
+    if (root->val <= *prev) return false;
+
+    *prev = root->val;
+
+    return inorder(root->right, prev);
 }
+
 bool isValidBST(struct TreeNode* root) {
-    return helperfunc(root, LLONG_MIN, LLONG_MAX);
+    long long prev = LLONG_MIN;
+    return inorder(root, &prev);
 }
