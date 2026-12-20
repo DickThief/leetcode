@@ -7,17 +7,19 @@
  * };
  */
 
-int checkfunc(struct TreeNode* root, int index) {
-    if (!root) return index;
-    index++;
-    int tmp1 = checkfunc(root->left, index);
-    int tmp2 = checkfunc(root->right, index);
-    if (tmp1 == -1 || tmp2 == -1 || abs(tmp1 - tmp2) > 1) return -1;
+int checkfunc(struct TreeNode* root) {
+    if (!root) return 0;
 
-    return tmp1 > tmp2 ? tmp1 : tmp2;
+    int left = checkfunc(root->left);
+    if (left == -1) return -1;
+
+    int right = checkfunc(root->right);
+    if (right == -1) return -1;
+    
+    if (abs(left - right) > 1) return -1;
+
+    return (left > right ? left : right) + 1;
 }
 bool isBalanced(struct TreeNode* root) {
-    if (checkfunc(root, 0) == -1) return false;
-
-    return true;
+    return checkfunc(root) != -1;
 }
