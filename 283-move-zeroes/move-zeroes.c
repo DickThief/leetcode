@@ -1,14 +1,11 @@
-void swap(int *arr, int a, int b) {
-    int tmp = arr[a];
-    arr[a] = arr[b];
-    arr[b] = tmp;
-}
 void moveZeroes(int* nums, int numsSize) {
-    int slow = -1, fast = 0;
-    for (fast = 0; fast < numsSize; fast++) {
-        if (nums[fast] != 0) {
-            slow++;
-            swap(nums, slow, fast);
+    int j = -1;
+    for (int i = 0; i < numsSize; i++) {
+        if (nums[i] != 0) {
+            j++;
+            int tmp = nums[i];
+            nums[i] = nums[j];
+            nums[j] = tmp;
         }
     }
 }
