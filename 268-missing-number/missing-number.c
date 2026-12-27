@@ -1,11 +1,12 @@
 int missingNumber(int* nums, int numsSize) {
-    int ans = 0;
-    for(int i = 0; i <= numsSize; i++) {
-        ans ^= i;
-    }
-    for(int i = 0; i < numsSize; i++) {
-        ans ^= nums[i];
+    int tmp = 0;
+    for (int i = 0; i <= numsSize; i++) {
+        tmp ^= i;
     }
 
-    return ans;
+    for (int i = 0; i < numsSize; i++) {
+        tmp ^= nums[i];
+    }
+
+    return tmp;
 }
