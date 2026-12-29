@@ -7,19 +7,20 @@
  */
 struct ListNode* mergeTwoLists(struct ListNode* list1, struct ListNode* list2) {
     struct ListNode dummy;
-    dummy.next = list1;
+    dummy.next = NULL;
     struct ListNode *cur = &dummy;
     while (list1 && list2) {
         if (list1->val <= list2->val) {
-            cur = cur->next;
+            cur->next = list1;
             list1 = list1->next;
         } else {
-            struct ListNode *tmp = list2->next;
-            list2->next = cur->next;
             cur->next = list2;
-            cur = list2;
-            list2 = tmp;
+            list2 = list2->next;
         }
+        cur = cur->next;
+    }
+    if (list1) {
+        cur->next = list1;
     }
     if (list2) {
         cur->next = list2;
