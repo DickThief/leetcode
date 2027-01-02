@@ -4,6 +4,5 @@ int reverseBits(int n) {
         tmp = (tmp << 1) | (n & 1);
         n >>= 1;
     }
-
-    return  tmp;
+    return tmp;
 }
